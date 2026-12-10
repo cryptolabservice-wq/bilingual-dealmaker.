@@ -459,11 +459,18 @@ Ss<!DOCTYPE html>
     canvas.addEventListener('touchmove', draw);
     canvas.addEventListener('touchend', endDraw);
 
-    // Control de descargas gratuitas y Licencias (Freemium)
-    const MAX_FREE = 2;
-    function getDownloads() {
-      return parseInt(localStorage.getItem('bdm_downloads') || '0', 10);
-    }
+           const MAX_FREE = 2;
+
+        // LISTA DE CÓDIGOS VÁLIDOS
+        const codigosValidos = [
+            "PRO-ABCD-1234", 
+            "PRO-EFGH-5678"
+        ];
+
+        function getDownloads() {
+            return parseInt(localStorage.getItem('bdm_downloads') || '0', 10);
+        }
+
     function isPro() {
       return localStorage.getItem('bdm_pro') === 'true';
     }
@@ -508,7 +515,22 @@ Ss<!DOCTYPE html>
       document.getElementById('paywall-modal').classList.remove('hidden');
       document.getElementById('paywall-modal').classList.add('flex');
     }
+        function validarLicencia() {
+            const input = document.getElementById('license-input').value;
+            const errorMsg = document.getElementById('license-error');
+            
+            if (codigosValidos.includes(input.toUpperCase())) {
+                localStorage.setItem('bdm_pro', 'true');
+                updateCreditsUI();
+                document.getElementById('paywall-modal').classList.add('hidden');
+                alert("¡Modo PRO Activado con éxito! Ya tienes descargas ilimitadas.");
+            } else {
+                if(errorMsg) errorMsg.classList.remove('hidden');
+            }
+        }
 
+
+    
     function closePaywall() {
       document.getElementById('paywall-modal').classList.add('hidden');
       document.getElementById('paywall-modal').classList.remove('flex');
